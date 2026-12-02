@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREE RECHARGE 399 - Lucky Draw</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#eef2ff;color:#172554;
+}
+header{
+ background:linear-gradient(135deg,#10245b,#2563eb);
+ color:white;text-align:center;padding:28px 12px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:9px 0}
+.container{max-width:480px;margin:18px auto;padding:12px}
+.card{
+ background:white;border-radius:17px;padding:20px;
+ margin-bottom:16px;box-shadow:0 4px 15px #0001;
+}
+.center{text-align:center}
+.price{font-size:43px;font-weight:bold;color:#16a34a}
+.tag{color:#b45309;font-weight:bold}
+h2{font-size:21px}
+input,select{
+ width:100%;padding:13px;margin:7px 0 13px;
+ border:1px solid #cbd5e1;border-radius:9px;
+ font-size:16px;
+}
+label{font-weight:bold}
+button{
+ width:100%;padding:14px;border:0;
+ border-radius:10px;background:#2563eb;
+ color:white;font-size:16px;font-weight:bold;
+ margin:7px 0;cursor:pointer;
+}
+.green{background:#159447}
+.orange{background:#d97706}
+.gray{background:#475569}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prize{
+ background:#fff7df;border-radius:12px;
+ padding:16px;text-align:center;
+}
+.prize strong{display:block;font-size:20px;margin-top:8px}
+.note{font-size:12px;color:#64748b;line-height:1.5}
+#message,#winner{
+ text-align:center;font-weight:bold;
+ margin-top:12px;line-height:1.7;
+}
+footer{text-align:center;padding:18px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎁 FREE RECHARGE 399</h1>
+<p>ADVANCED LUCKY DRAW</p>
+<div>Special Demo Rewards</div>
+</header>
+
+<main class="container">
+
+<section class="card center">
+<h2>🎉 SPECIAL OFFER</h2>
+<div class="price">₹399</div>
+<div class="tag">FREE RECHARGE DEMO</div>
+<p class="note">
+यह एक मनोरंजन Demo है। कोई वास्तविक रिचार्ज
+या नकद इनाम नहीं दिया जाता।
+</p>
+</section>
+
+<section class="card">
+<h2>📱 अपनी Demo Entry बनाएं</h2>
+
+<label>अपना नाम</label>
+<input id="name" maxlength="30"
+placeholder="अपना नाम लिखें">
+
+<label>SIM ऑपरेटर</label>
+<select id="sim">
+<option value="">SIM चुनें</option>
+<option>Jio</option>
+<option>Airtel</option>
+<option>Vi</option>
+<option>BSNL</option>
+</select>
+
+<button class="green" onclick="register()">
+CREATE DEMO ENTRY
+</button>
+
+<div id="message"></div>
+</section>
+
+<section class="card center">
+<h2>📲 WhatsApp पर शेयर करें</h2>
+<p>अपने दोस्तों को Demo वेबसाइट का लिंक भेजें।</p>
+<button class="green" onclick="shareWhatsApp()">
+SHARE ON WHATSAPP
+</button>
+<button class="gray" onclick="copyLink()">
+COPY WEBSITE LINK
+</button>
+<p class="note">
+शेयर करना वैकल्पिक है। कोई भी व्यक्ति शेयर किए
+बिना Demo देख सकता है। शेयर की वास्तविक पुष्टि
+वेबसाइट नहीं कर सकती।
+</p>
+</section>
+
+<section class="card">
+<h2>🏆 SPECIAL PRIZES</h2>
+<div class="prizes">
+<div class="prize">
+📱
+<strong>Mobile Phone</strong>
+<small>Demo Prize</small>
+</div>
+<div class="prize">
+🎁
+<strong>₹399 Coupon</strong>
+<small>Demo Prize</small>
+</div>
+</div>
+</section>
+
+<section class="card center">
+<h2>🎯 Lucky Draw</h2>
+<p>इस ब्राउज़र में बनाई गई Demo Entries:</p>
+<div class="price" id="count">0</div>
+<button class="orange" onclick="drawWinner()">
+START DEMO LUCKY DRAW
+</button>
+<div id="winner"></div>
+<p class="note">
+Demo Draw केवल इसी ब्राउज़र में सेव की गई
+Entries से चलता है। यह वास्तविक प्रतियोगिता नहीं है।
+</p>
+</section>
+
+<section class="card">
+<h2>📋 मेरी Demo Entry</h2>
+<div id="myEntry">अभी कोई Entry नहीं बनाई गई।</div>
+</section>
+
+<footer>
+FREE RECHARGE 399<br>
+Demo Website | No Real Recharge | No Real Prizes
+</footer>
+
+</main>
+
+<script>
+const KEY="free_recharge_399_entries";
+
+function getEntries(){
+ try{return JSON.parse(localStorage.getItem(KEY))||[]}
+ catch(e){return []}
+}
+
+function saveEntries(entries){
+ localStorage.setItem(KEY,JSON.stringify(entries));
+}
+
+function updateCount(){
+ document.getElementById("count").textContent=
+ getEntries().length;
+}
+
+function register(){
+ const name=document.getElementById("name").value.trim();
+ const sim=document.getElementById("sim").value;
+ const message=document.getElementById("message");
+
+ if(!name || !sim){
+  message.textContent="नाम और SIM चुनना जरूरी है।";
+  return;
+ }
+
+ const entries=getEntries();
+
+ const entry={
+  id:"DEMO-"+Math.random().toString(36)
+       .slice(2,9).toUpperCase(),
+  name:name,
+  sim:sim,
+  time:new Date().toLocaleString()
+ };
+
+ entries.push(entry);
+ saveEntries(entries);
+
+ message.textContent="✅ Demo Entry बन गई!";
+ document.getElementById("myEntry").innerHTML=
+ "Entry ID: "+entry.id+
+ "<br>नाम: "+escapeHTML(entry.name)+
+ "<br>SIM: "+escapeHTML(entry.sim);
+
+ updateCount();
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function shareWhatsApp(){
+ const url=location.href;
+ const message="FREE RECHARGE 399 - Lucky Draw Demo\n"+
+ "देखें: "+url;
+ window.open(
+  "https://wa.me/?text="+encodeURIComponent(message),
+  "_blank"
+ );
+}
+
+async function copyLink(){
+ try{
+  await navigator.clipboard.writeText(location.href);
+  alert("Website link copied!");
+ }catch(e){
+  prompt("इस लिंक को कॉपी करें:",location.href);
+ }
+}
+
+function drawWinner(){
+ const entries=getEntries();
+ const result=document.getElementById("winner");
+
+ if(entries.length===0){
+  result.textContent="पहले Demo Entry बनाएं।";
+  return;
+ }
+
+ const random=new Uint32Array(1);
+ crypto.getRandomValues(random);
+ const winner=entries[random[0]%entries.length];
+
+ const prizes=["Mobile Phone (Demo)",
+               "₹399 Recharge Coupon (Demo)"];
+
+ const prizeRandom=new Uint32Array(1);
+ crypto.getRandomValues(prizeRandom);
+ const prize=prizes[prizeRandom[0]%prizes.length];
+
+ result.innerHTML=
+ "🏆 DEMO WINNER<br>"+
+ escapeHTML(winner.name)+
+ "<br>Entry: "+winner.id+
+ "<br>Prize: "+prize+
+ "<br><small>यह केवल स्थानीय Demo परिणाम है।</small>";
+}
+
+updateCount();
+</script>
+
+</body>
+</html>
